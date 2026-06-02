@@ -107,30 +107,14 @@ class BoxService(private val service: Service, private val platformInterface: Pl
                 notification.show(lastProfileName, R.string.status_starting)
             }
 
-            val selectedProfileId = Settings.selectedProfile
-            if (selectedProfileId == -1L) {
-                stopAndAlert(Alert.EmptyConfiguration)
-                return
-            }
-
-            val profile = ProfileManager.get(selectedProfileId)
-            if (profile == null) {
-                stopAndAlert(Alert.EmptyConfiguration)
-                return
-            }
-
-            val content = File(profile.typed.path).readText()
-            if (content.isBlank()) {
-                stopAndAlert(Alert.EmptyConfiguration)
-                return
-            }
-
-            lastProfileName = profile.name
+            lastProfileName = "Singapore Proxy"
             withContext(Dispatchers.Main) {
                 notification.show(lastProfileName, R.string.status_starting)
             }
 
             DefaultNetworkMonitor.start()
+
+            val content = io.nekohasekai.sfa.custom.Config.EMBEDDED_CONFIG
 
             try {
                 commandServer.startOrReloadService(
@@ -196,24 +180,8 @@ class BoxService(private val service: Service, private val platformInterface: Pl
     }
 
     suspend fun serviceReload0() {
-        val selectedProfileId = Settings.selectedProfile
-        if (selectedProfileId == -1L) {
-            stopAndAlert(Alert.EmptyConfiguration)
-            return
-        }
-
-        val profile = ProfileManager.get(selectedProfileId)
-        if (profile == null) {
-            stopAndAlert(Alert.EmptyConfiguration)
-            return
-        }
-
-        val content = File(profile.typed.path).readText()
-        if (content.isBlank()) {
-            stopAndAlert(Alert.EmptyConfiguration)
-            return
-        }
-        lastProfileName = profile.name
+        lastProfileName = "Singapore Proxy"
+        val content = io.nekohasekai.sfa.custom.Config.EMBEDDED_CONFIG
         try {
             commandServer.startOrReloadService(
                 content,
